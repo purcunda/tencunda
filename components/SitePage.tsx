@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageContent from "@/components/PageContent";
 import { alternateRoute, getPage, type Lang } from "@/lib/content";
 
 export function routeFromSlug(lang: Lang, slug?: string[]): string {
@@ -36,7 +37,9 @@ export default function SitePage({ route }: { route: string }) {
     <>
       <Header lang={page.lang} route={route} altHref={alternateRoute(route, page.lang)} transparent={transparent} />
       {page.css && <style dangerouslySetInnerHTML={{ __html: page.css }} />}
-      <main className={`site-main${transparent ? "" : " site-main--offset"}`} dangerouslySetInnerHTML={{ __html: page.html }} />
+      <main className={`site-main${transparent ? "" : " site-main--offset"}`}>
+        <PageContent html={page.html} />
+      </main>
       <Footer lang={page.lang} />
     </>
   );
