@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       { source: "/tr/anasayfa", destination: "/tr", permanent: true },
       { source: "/homepage", destination: "/", permanent: true },
       { source: "/en", destination: "/", permanent: true },
+      // English has no prefix; /en/… is only the internal rewrite target
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
     ];
   },
   async headers() {

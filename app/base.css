@@ -235,3 +235,56 @@ hr { border: 0; }
   .ten-footer { padding: 70px 28px 32px; }
   .ten-footer-bottom { flex-direction: column; gap: 0.75rem; }
 }
+
+/* ─── Language switcher ──────────────────────────────────────── */
+.lang-switch { position: relative; }
+button.site-header__lang {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 0; padding: 6px 0; color: inherit; cursor: pointer;
+}
+.lang-switch__caret {
+  width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.25s ease;
+}
+button.site-header__lang[aria-expanded="true"] .lang-switch__caret { transform: translateY(1px) rotate(225deg); }
+.lang-switch__menu {
+  position: absolute; top: calc(100% + 14px); inset-inline-end: -16px; min-width: 180px;
+  display: flex; flex-direction: column; padding: 10px 0;
+  background: var(--ten-ivory); color: var(--ten-charcoal);
+  box-shadow: 0 18px 40px -18px rgba(29, 29, 33, 0.35); border: 1px solid rgba(29, 29, 33, 0.08);
+}
+.lang-switch__menu a {
+  padding: 9px 20px; text-decoration: none; font-family: var(--ten-sans);
+  font-size: var(--fs-body-sm); letter-spacing: 0.02em; color: var(--ten-charcoal);
+}
+.lang-switch__menu a:hover { background: rgba(164, 95, 74, 0.08); color: var(--ten-terracotta); }
+.lang-switch__menu a.is-active { color: var(--ten-terracotta); font-weight: 500; }
+
+.site-menu__foot { flex-direction: column; gap: 1.5rem; }
+.site-menu__langs { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.site-menu__langs a { letter-spacing: 0.04em !important; text-transform: none !important; color: var(--ten-charcoal) !important; }
+.site-menu__langs a.is-active { color: var(--ten-terracotta) !important; }
+
+/* Phone numbers etc. always read left-to-right */
+.ltr, a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+
+/* ─── Arabic (RTL) ───────────────────────────────────────────── */
+/* Arabic script is cursive: no letter-spacing, no faux italics */
+[lang="ar"] body, [lang="ar"] body * { letter-spacing: 0 !important; }
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] h4, [lang="ar"] em,
+[lang="ar"] .ten-italic, [lang="ar"] .ten-footer-tag, [lang="ar"] .ten-closer__text,
+[lang="ar"] .ten-routes__time, [lang="ar"] .ten-route-time, [lang="ar"] .ten-visit__note,
+[lang="ar"] .site-menu nav a,
+html[lang="ar"] body .ten-hero__content h1 em, html[lang="ar"] body h1 em,
+html[lang="ar"] body h2, html[lang="ar"] body h3, html[lang="ar"] body .ph-title em,
+html[lang="ar"] body .s-title em { font-style: normal !important; }
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3 { line-height: 1.35 !important; }
+[lang="ar"] p, [lang="ar"] li { line-height: 1.9; }
+[dir="rtl"] .ten-footer, [dir="rtl"] .ten-footer * { text-align: right !important; }
+[dir="rtl"] .spec-val { text-align: left; }
+[dir="rtl"] .ten-link-arrow::after, [dir="rtl"] .btn-primary::after, [dir="rtl"] .btn-ghost::after,
+[dir="rtl"] .ten-btn.ten-btn-dark::after { content: "←"; }
+[dir="rtl"] .ten-link-arrow:hover::after, [dir="rtl"] .btn-primary:hover::after,
+[dir="rtl"] .btn-ghost:hover::after { transform: translateX(-4px); }
+[dir="rtl"] .ten-hero__content p, [dir="rtl"] .ph-intro { margin-left: auto; margin-right: 0; }
+[dir="rtl"] .plain ul { padding-left: 0; padding-right: 1.2rem; }

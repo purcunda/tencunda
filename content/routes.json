@@ -1,0 +1,98 @@
+{
+ "home": {
+  "en": "/",
+  "tr": "/tr",
+  "de": "/de",
+  "ru": "/ru",
+  "el": "/el",
+  "fr": "/fr",
+  "nl": "/nl",
+  "it": "/it",
+  "es": "/es",
+  "ar": "/ar"
+ },
+ "restaurant": {
+  "en": "/restaurant",
+  "tr": "/tr/restoran",
+  "de": "/de/restaurant",
+  "ru": "/ru/restaurant",
+  "el": "/el/restaurant",
+  "fr": "/fr/restaurant",
+  "nl": "/nl/restaurant",
+  "it": "/it/restaurant",
+  "es": "/es/restaurant",
+  "ar": "/ar/restaurant"
+ },
+ "stay": {
+  "en": "/stay",
+  "tr": "/tr/misafirhane",
+  "de": "/de/stay",
+  "ru": "/ru/stay",
+  "el": "/el/stay",
+  "fr": "/fr/stay",
+  "nl": "/nl/stay",
+  "it": "/it/stay",
+  "es": "/es/stay",
+  "ar": "/ar/stay"
+ },
+ "beach": {
+  "en": "/beach",
+  "tr": "/tr/plaj",
+  "de": "/de/beach",
+  "ru": "/ru/beach",
+  "el": "/el/beach",
+  "fr": "/fr/beach",
+  "nl": "/nl/beach",
+  "it": "/it/beach",
+  "es": "/es/beach",
+  "ar": "/ar/beach"
+ },
+ "visit": {
+  "en": "/visit",
+  "tr": "/tr/ziyaret",
+  "de": "/de/visit",
+  "ru": "/ru/visit",
+  "el": "/el/visit",
+  "fr": "/fr/visit",
+  "nl": "/nl/visit",
+  "it": "/it/visit",
+  "es": "/es/visit",
+  "ar": "/ar/visit"
+ },
+ "room-type-a": {
+  "en": "/room-type-a",
+  "tr": "/tr/oda-a",
+  "de": "/de/room-type-a",
+  "ru": "/ru/room-type-a",
+  "el": "/el/room-type-a",
+  "fr": "/fr/room-type-a",
+  "nl": "/nl/room-type-a",
+  "it": "/it/room-type-a",
+  "es": "/es/room-type-a",
+  "ar": "/ar/room-type-a"
+ },
+ "room-type-b": {
+  "en": "/room-type-b",
+  "tr": "/tr/oda-b",
+  "de": "/de/room-type-b",
+  "ru": "/ru/room-type-b",
+  "el": "/el/room-type-b",
+  "fr": "/fr/room-type-b",
+  "nl": "/nl/room-type-b",
+  "it": "/it/room-type-b",
+  "es": "/es/room-type-b",
+  "ar": "/ar/room-type-b"
+ },
+ "cookie-policy": {
+  "en": "/cookie-policy",
+  "de": "/de/cookie-policy",
+  "ru": "/ru/cookie-policy",
+  "el": "/el/cookie-policy",
+  "fr": "/fr/cookie-policy",
+  "nl": "/nl/cookie-policy",
+  "it": "/it/cookie-policy",
+  "es": "/es/cookie-policy",
+  "ar": "/ar/cookie-policy",
+  "tr": "/tr/cookie-policy"
+ }
+}

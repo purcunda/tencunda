@@ -1,0 +1,120 @@
+@@ 234
+Çerez Politikası
+@@ 235
+Son güncelleme:||16 Temmuz 2026
+@@ 236
+Ten Cunda web sitesine hoş geldiniz.
+@@ 237
+Bu Çerez Politikası, web sitemizi ziyaret ettiğinizde Ten Cunda'nın çerezleri ve benzer teknolojileri nasıl kullandığını açıklar. Web sitemizi kullanarak, yürürlükteki mevzuatın açık rızanızı gerektirdiği durumlar dışında, çerezlerin bu politikaya uygun olarak kullanılmasını kabul etmiş olursunuz.
+@@ 238
+Çerez nedir?
+@@ 239
+Çerezler, bir web sitesini ziyaret ettiğinizde tarayıcınız tarafından cihazınıza kaydedilen küçük metin dosyalarıdır. Web sitelerinin düzgün çalışmasına yardımcı olur, kullanıcı deneyimini iyileştirir, tercihlerinizi hatırlar ve sitenin nasıl kullanıldığı hakkında bilgi sağlar.
+@@ 240
+Çerezler cihazınızdaki kişisel dosyalara erişmez ve bilgisayarınıza ya da mobil cihazınıza zarar veremez.
+@@ 241
+Kullandığımız çerez türleri
+@@ 242
+1. Zorunlu çerezler
+@@ 243
+Bu çerezler web sitemizin düzgün çalışması için gereklidir ve devre dışı bırakılamaz.
+@@ 244
+Şu gibi özellikleri mümkün kılar:
+@@ 245
+Güvenli gezinme ve site güvenliği
+@@ 246
+Sayfalar arasında gezinme
+@@ 247
+Rezervasyon ve iletişim formları
+@@ 248
+Oturum yönetimi
+@@ 249
+Çerez tercihlerinin saklanması
+@@ 250
+Bu çerezler olmadan sitenin bazı bölümleri düzgün çalışmayabilir.
+@@ 251
+2. Performans ve analiz çerezleri
+@@ 252
+Bu çerezler, anonim istatistiksel bilgiler toplayarak ziyaretçilerin sitemizi nasıl kullandığını anlamamıza yardımcı olur.
+@@ 253
+Bunlar sayesinde şunları analiz edebiliriz:
+@@ 254
+Ziyaretçi sayısı
+@@ 255
+En çok ziyaret edilen sayfalar
+@@ 256
+Sitede geçirilen süre
+@@ 257
+Site performansı
+@@ 258
+Hata raporları
+@@ 259
+Bu bilgiler web sitemizi ve hizmetlerimizi sürekli iyileştirmemize yardımcı olur.
+@@ 260
+3. İşlevsel çerezler
+@@ 261
+İşlevsel çerezler tercihlerinizi hatırlar ve gezinme deneyiminizi iyileştirir.
+@@ 262
+Bunlar şunları içerebilir:
+@@ 263
+Dil tercihleri
+@@ 264
+Kaydedilmiş çerez ayarları
+@@ 265
+Arayüz tercihleri
+@@ 266
+Bu çerezler sonraki ziyaretlerinizde daha kişisel bir deneyim sunulmasına yardımcı olur.
+@@ 267
+4. Pazarlama çerezleri
+@@ 268
+Onayınız olması hâlinde, pazarlama çerezleri güvenilir üçüncü taraf sağlayıcılar tarafından şu amaçlarla kullanılabilir:
+@@ 269
+İlgili reklamları göstermek
+@@ 270
+Reklam performansını ölçmek
+@@ 271
+Sosyal medya entegrasyonlarını desteklemek
+@@ 272
+Tanıtım içeriklerini kişiselleştirmek
+@@ 273
+Bu çerezler yalnızca onayınızı verdikten sonra etkinleştirilir.
+@@ 274
+Üçüncü taraf çerezleri
+@@ 275
+Web sitemiz, aşağıdakiler dahil güvenilir üçüncü taraflarca sağlanan hizmetleri kullanabilir:
+@@ 279
+Çevrim içi rezervasyon hizmetleri
+@@ 280
+Instagram ve Facebook gibi sosyal medya platformları
+@@ 281
+Bu üçüncü taraflar, kendi gizlilik politikalarına uygun olarak cihazınıza çerez yerleştirebilir.
+@@ 282
+Çerez tercihlerinizi yönetme
+@@ 283
+Web sitemizi ilk ziyaretinizde, size şunları yapma imkânı veren bir çerez onay bildirimi gösterilir:
+@@ 284
+Tüm çerezleri kabul etmek
+@@ 285
+Zorunlu olmayan çerezleri reddetmek
+@@ 286
+Çerez tercihlerinizi özelleştirmek
+@@ 287
+Çerezleri dilediğiniz zaman tarayıcı ayarlarınızdan da yönetebilir veya silebilirsiniz.
+@@ 288
+Bazı çerezleri devre dışı bırakmanın sitenin işlevselliğini ve performansını etkileyebileceğini lütfen unutmayın.
+@@ 289
+Kişisel verilerin korunması
+@@ 290
+Çerezlerin kişisel veri işlediği durumlarda bu işleme, uygulanabildiği ölçüde Genel Veri Koruma Tüzüğü (GDPR) dahil olmak üzere yürürlükteki veri koruma mevzuatına uygun olarak yapılır.
+@@ 291
+Kişisel verilerinizi nasıl işlediğimiz hakkında daha fazla bilgi için lütfen Gizlilik Politikamızı inceleyin.
+@@ 292
+Bu Çerez Politikasındaki değişiklikler
+@@ 293
+Bu Çerez Politikasını yasal, teknik veya operasyonel değişiklikleri yansıtmak için zaman zaman güncelleyebiliriz.
+@@ 294
+Tüm güncellemeler, yenilenmiş "Son güncelleme" tarihiyle birlikte bu sayfada yayımlanır.
+@@ 295
+Bize ulaşın
+@@ 296
+Bu Çerez Politikası veya çerezleri nasıl kullandığımız hakkında sorularınız varsa, lütfen web sitemizde yer alan iletişim bilgileri üzerinden bizimle iletişime geçin.

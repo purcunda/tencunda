@@ -3,6 +3,7 @@ import Link from "next/link";
 import parse, { domToReact, Element, type DOMNode, type HTMLReactParserOptions } from "html-react-parser";
 import imageSizes from "@/content/images.json";
 import Gallery, { type GalleryImage } from "@/components/Gallery";
+import type { UI } from "@/lib/i18n";
 
 const SIZES = imageSizes as unknown as Record<string, [number, number]>;
 const QUALITY = 85;
@@ -37,7 +38,7 @@ function cssMap(style = ""): Record<string, string> {
   return out;
 }
 
-export default function PageContent({ html }: { html: string }) {
+export default function PageContent({ html, ui, rtl }: { html: string; ui: UI; rtl: boolean }) {
   let bgCount = 0;
 
   const options: HTMLReactParserOptions = {
@@ -78,7 +79,13 @@ export default function PageContent({ html }: { html: string }) {
           n.children.forEach((c) => collect(c as DOMNode));
         };
         collect(node);
-        return <Gallery images={images} />;
+        return (
+          <Gallery
+            images={images}
+            rtl={rtl}
+            labels={{ prev: ui.prev, next: ui.next, enlarge: ui.enlarge, photo: ui.photo }}
+          />
+        );
       }
 
       // Content images

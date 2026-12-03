@@ -3,44 +3,65 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageContent from "@/components/PageContent";
-import { alternateRoute, getPage, type Lang } from "@/lib/content";
+import { alternatesFor, findPage, routeOf, type Lang } from "@/lib/content";
+import { UI_STRINGS } from "@/lib/i18n";
 
+/** Public route for a language + catch-all slug ("/" for EN home, "/de" for DE home …). */
 export function routeFromSlug(lang: Lang, slug?: string[]): string {
   const rest = (slug ?? []).join("/");
   if (lang === "en") return rest ? `/${rest}` : "/";
-  return rest ? `/tr/${rest}` : "/tr";
+  return rest ? `/${lang}/${rest}` : `/${lang}`;
 }
 
-export function pageMetadata(route: string): Metadata {
-  const page = getPage(route);
-  if (!page) return {};
-  const alt = alternateRoute(route, page.lang);
+export function pageMetadata(lang: Lang, route: string): Metadata {
+  const found = findPage(lang, route);
+  if (!found) return {};
+  const { key, page } = found;
+  const alts = alternatesFor(key);
   return {
     title: page.title,
     description: page.description || undefined,
     alternates: {
       canonical: route,
-      languages: page.lang === "en" ? { tr: alt, en: route } : { en: alt, tr: route },
+      languages: { ...alts, "x-default": alts.en },
     },
-    openGraph: { title: page.title, description: page.description || undefined, siteName: "Ten Restaurant" },
+    openGraph: { title: page.title, description: page.description || undefined, siteName: "Ten Restaurant", locale: lang },
   };
 }
 
-export default function SitePage({ route }: { route: string }) {
-  const page = getPage(route);
-  if (!page) notFound();
+// Pages that open on a full-bleed photo get a transparent header over it.
+const TRANSPARENT_HEADER = new Set(["home", "restaurant", "stay", "beach", "visit"]);
 
-  // Pages that open with a full-bleed image get a transparent header over it.
-  const transparent = page.transparentHeader;
+export default function SitePage({ lang, route }: { lang: Lang; route: string }) {
+  const found = findPage(lang, route);
+  if (!found) notFound();
+  const { key, page } = found;
+  const ui = UI_STRINGS[lang];
+  const transparent = TRANSPARENT_HEADER.has(key);
+
+  const nav = (["restaurant", "stay", "beach", "visit"] as const).map((k) => ({
+    key: k,
+    href: routeOf(k, lang),
+    label: ui.nav[k],
+  }));
 
   return (
     <>
-      <Header lang={page.lang} route={route} altHref={alternateRoute(route, page.lang)} transparent={transparent} />
+      <Header
+        lang={lang}
+        activeKey={key}
+        nav={nav}
+        homeHref={routeOf("home", lang)}
+        reserveHref={routeOf("visit", lang) + "#reservation"}
+        alternates={alternatesFor(key)}
+        ui={ui}
+        transparent={transparent}
+      />
       {page.css && <style dangerouslySetInnerHTML={{ __html: page.css }} />}
       <main className={`site-main${transparent ? "" : " site-main--offset"}`}>
-        <PageContent html={page.html} />
+        <PageContent html={page.html} ui={ui} rtl={lang === "ar"} />
       </main>
-      <Footer lang={page.lang} />
+      <Footer lang={lang} ui={ui} />
     </>
   );
 }

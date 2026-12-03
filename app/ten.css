@@ -15,8 +15,8 @@
   --ten-sage: #8D957E;
   --ten-sea: #788990;
   --ten-dusty: #86ACB9;
-  --ten-serif: 'Cormorant Garamond', Georgia, serif;
-  --ten-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ten-serif: "Cormorant Garamond", "GFS Didot", "Noto Naskh Arabic", Georgia, serif;
+  --ten-sans: 'Inter', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* ─── Type scale (single source of truth) ───────────────────
      eyebrow  11px  labels, breadcrumbs, spec keys
@@ -68,7 +68,7 @@ body {
 #header-outer #top nav > ul > li > a,
 #header-outer #top nav ul .sf-menu > li > a,
 body #header-outer #top nav > ul > li > a {
-  font-family: 'Inter', sans-serif !important;
+  font-family: var(--ten-sans) !important;
   font-weight: 500 !important;
   font-size: var(--fs-ui) !important;
   letter-spacing: 0.2em !important;
@@ -112,7 +112,7 @@ h1, h2, h3,
 .vc_custom_heading h1,
 .vc_custom_heading h2,
 .vc_custom_heading h3 {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-family: var(--ten-serif) !important;
   font-weight: 300 !important;
   line-height: 1.08 !important;
   letter-spacing: -0.005em !important;
@@ -647,7 +647,7 @@ body .ten-cta-title,
 body .ten-route-title,
 body .ten-panel__title,
 body .ten-intro h2 {
-  font-family: "Cormorant Garamond", serif !important;
+  font-family: var(--ten-serif) !important;
   font-weight: 300 !important;
   font-style: italic !important;
 }
@@ -682,7 +682,7 @@ body .ten-hero__content h1 em {
   padding: 22px 64px !important;
   min-width: 340px !important;
 
-  font-family: 'Inter', sans-serif !important;
+  font-family: var(--ten-sans) !important;
   font-size: var(--fs-ui) !important;
   letter-spacing: 0.2em !important;
   font-weight: 500 !important;

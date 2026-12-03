@@ -15,8 +15,11 @@ export type GalleryImage = { src: string; alt: string; width: number; height: nu
 const WIDTHS = [828, 1200, 1920, 2560];
 const optimized = (src: string, w: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=85`;
 
-export default function Gallery({ images }: { images: GalleryImage[] }) {
-  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "center", skipSnaps: false });
+type Labels = { prev: string; next: string; enlarge: string; photo: string };
+const fill = (s: string, v: Record<string, number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+
+export default function Gallery({ images, labels, rtl = false }: { images: GalleryImage[]; labels: Labels; rtl?: boolean }) {
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "center", skipSnaps: false, direction: rtl ? "rtl" : "ltr" });
   const [selected, setSelected] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
 
@@ -55,7 +58,7 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <div className="gallery">
-      <div className="gallery__viewport" ref={emblaRef}>
+      <div className="gallery__viewport" ref={emblaRef} dir={rtl ? "rtl" : undefined}>
         <div className="gallery__track">
           {images.map((img, i) => (
             <button
@@ -63,7 +66,7 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
               key={img.src + i}
               className="gallery__slide"
               onClick={() => !dragged.current && setOpen(i)}
-              aria-label={`Fotoğrafı büyüt ${i + 1} / ${images.length}`}
+              aria-label={fill(labels.enlarge, { n: i + 1, total: images.length })}
             >
               <Image
                 src={img.src}
@@ -79,8 +82,8 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
       </div>
 
       <div className="gallery__controls">
-        <button type="button" className="gallery__arrow" aria-label="Önceki" onClick={() => embla?.scrollPrev()}>
-          ←
+        <button type="button" className="gallery__arrow" aria-label={labels.prev} onClick={() => embla?.scrollPrev()}>
+          {rtl ? "→" : "←"}
         </button>
         <div className="gallery__dots">
           {images.map((_, i) => (
@@ -88,13 +91,13 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
               type="button"
               key={i}
               className={`gallery__dot${i === selected ? " is-active" : ""}`}
-              aria-label={`${i + 1}. fotoğraf`}
+              aria-label={fill(labels.photo, { n: i + 1 })}
               onClick={() => embla?.scrollTo(i)}
             />
           ))}
         </div>
-        <button type="button" className="gallery__arrow" aria-label="Sonraki" onClick={() => embla?.scrollNext()}>
-          →
+        <button type="button" className="gallery__arrow" aria-label={labels.next} onClick={() => embla?.scrollNext()}>
+          {rtl ? "←" : "→"}
         </button>
       </div>
 
