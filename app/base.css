@@ -25,10 +25,13 @@ hr { border: 0; }
   background: linear-gradient(to bottom, rgba(29, 29, 33, 0.38), rgba(29, 29, 33, 0));
   box-shadow: none; color: var(--ten-ivory);
 }
+/* Same frame as the original Salient container: 1425px wide incl. 90px side padding */
 .site-header__bar {
   display: flex; align-items: center; gap: 2rem;
-  height: 88px; padding: 0 clamp(1.25rem, 4vw, 4rem);
+  height: 88px; max-width: 1425px; margin: 0 auto;
+  padding: 0 90px;
 }
+@media (max-width: 1180px) { .site-header__bar { padding: 0 40px; gap: 1.25rem; } }
 .site-header__logo img { height: 36px; width: auto; }
 .site-header__nav { display: flex; gap: clamp(1.5rem, 3.2vw, 3.25rem); margin: 0 auto; }
 .site-header__nav a,
@@ -100,7 +103,8 @@ hr { border: 0; }
 .r-ov { z-index: 1; }
 .has-row-bg-color { background-color: var(--row-bg-color); }
 
-.r-in { display: flex; flex-wrap: wrap; max-width: 1425px; margin: 0 auto; width: 100%; }
+/* Content width = Salient container (1425px) minus its 90px side padding */
+.r-in { display: flex; flex-wrap: wrap; max-width: 1245px; margin: 0 auto; width: 100%; }
 .ir > .r-in { max-width: none; }
 .full-width-content { padding-left: 0; padding-right: 0; }
 .full-width-content > .r-in { max-width: none; }
@@ -119,10 +123,12 @@ hr { border: 0; }
 
 .top_margin_60px { margin-top: 60px; }
 .top_margin_160px { margin-top: 160px; }
-.left_padding_20pct > .r-in { padding-left: 20%; }
-.right_padding_20pct > .r-in { padding-right: 20%; }
-.left_padding_15pct > .r-in { padding-left: 15%; }
-.right_padding_15pct > .r-in { padding-right: 15%; }
+/* Salient computes these percentages from the content frame, not the viewport */
+.r { --frame: min(100vw - 154px, 1271px); }
+.left_padding_20pct > .r-in { padding-left: calc(var(--frame) * 0.2 - 13px); }
+.right_padding_20pct > .r-in { padding-right: calc(var(--frame) * 0.2 - 13px); }
+.left_padding_15pct > .r-in { padding-left: calc(var(--frame) * 0.15 - 13px); }
+.right_padding_15pct > .r-in { padding-right: calc(var(--frame) * 0.15 - 13px); }
 
 /* ─── Columns ────────────────────────────────────────────────── */
 .c { width: 100%; min-width: 0; position: relative; display: flex; flex-direction: column; }
@@ -137,18 +143,19 @@ hr { border: 0; }
   .vc_col-sm-4 { width: 33.3333%; }
   .vc_col-sm-3 { width: 25%; }
   .vc_col-sm-8 { width: 66.6667%; }
-  .r-in > .c + .c:not(.child_column) { }
-  .r-in > .c.vc_col-sm-6:first-child:not(.child_column) { padding-right: 2%; }
-  .r-in > .c.vc_col-sm-6:last-child:not(.child_column) { padding-left: 2%; }
-  .r-in > .c.vc_col-sm-4:not(.child_column) { padding: 0 1.5%; }
-  .r-in > .c.child_column.vc_col-sm-6:first-child { padding-right: 12px; }
-  .r-in > .c.child_column.vc_col-sm-6:last-child { padding-left: 12px; }
-  .full-width-content .r-in > .c.vc_col-sm-6 { padding-left: 0; padding-right: 0; }
+  /* Salient gutter model: the row is widened by 13px each side (container
+     padding 90 → 77) and every column gets 13px padding, so column content
+     still lines up with the 1245px frame. */
+  .r { padding-left: 77px; padding-right: 77px; }
+  .r-in { max-width: 1271px; }
+  .r-in > .c { padding-left: 13px; padding-right: 13px; }
+  .full-width-content { padding-left: 0; padding-right: 0; }
+  .full-width-content > .r-in > .c { padding-left: 0; padding-right: 0; }
   .ten-panel__text { justify-content: center; }
 }
 
 @media (max-width: 999px) {
-  .r { padding-left: 28px; padding-right: 28px; }
+  .r { padding-left: 23px; padding-right: 23px; }
   .full-width-content { padding-left: 0; padding-right: 0; }
   .left_padding_20pct > .r-in, .right_padding_20pct > .r-in,
   .left_padding_15pct > .r-in, .right_padding_15pct > .r-in { padding-left: 0; padding-right: 0; }
