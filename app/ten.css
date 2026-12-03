@@ -1,0 +1,1126 @@
+/* ═══════════════════════════════════════════════════════════════
+   TEN at Pür Cunda — Global Stylesheet (site-wide)
+   Paste into Salient → Theme Options → Custom CSS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Google Fonts ──────────────────────────────────────────── */
+/* fonts loaded via <link> in layout */
+
+:root {
+  --ten-ivory: #F5EFE3;
+  --ten-charcoal: #1D1D21;
+  --ten-terracotta: #A45F4A;
+  --ten-cocoa: #5B3A33;
+  --ten-gold: #B39559;
+  --ten-sage: #8D957E;
+  --ten-sea: #788990;
+  --ten-dusty: #86ACB9;
+  --ten-serif: 'Cormorant Garamond', Georgia, serif;
+  --ten-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* ─── Type scale (single source of truth) ───────────────────
+     eyebrow  11px  labels, breadcrumbs, spec keys
+     ui       13px  nav, buttons, footer-bottom
+     body-sm  14px  captions, subs, fine print
+     body     15px  default body copy
+     body-lg  18px  lead paragraphs, panel body, info titles
+     lede     21px  contact values, signature, route times
+     h4       24px  small headings (route titles)
+     h3 / h2 / h1   fluid clamp headings
+     logo     48px  footer wordmark
+     display  fluid big italic CTA / closer lines
+  ──────────────────────────────────────────────────────────── */
+  --fs-eyebrow: 11px;
+  --fs-ui: 13px;
+  --fs-body-sm: 14px;
+  --fs-body: 15px;
+  --fs-body-lg: 18px;
+  --fs-lede: 21px;
+  --fs-h4: 24px;
+  --fs-h3: clamp(1.5rem, 2.4vw, 2.125rem);
+  --fs-h2: clamp(2rem, 4vw, 3.5rem);
+  --fs-h1: clamp(3rem, 7vw, 7rem);
+  --fs-hero: clamp(3rem, 7vw, 6rem);
+  --fs-display: clamp(2.5rem, 5vw, 4rem);
+  --fs-logo: 48px;
+  --fs-mobile-nav: clamp(1.75rem, 5vw, 2rem);
+}
+
+/* ─── Body & Page Background ────────────────────────────────── */
+body {
+  background: var(--ten-ivory) !important;
+  font-family: var(--ten-sans);
+  color: var(--ten-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+#ajax-content-wrap, .container-wrap {
+  background: var(--ten-ivory) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION — Scorpios-style (medium weight, wide spacing)
+   ═══════════════════════════════════════════════════════════════ */
+
+#header-outer #top nav > ul > li > a,
+#header-outer #top nav ul .sf-menu > li > a,
+body #header-outer #top nav > ul > li > a {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: var(--fs-ui) !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: var(--ten-charcoal) !important;
+}
+
+/* Generous spacing between menu items */
+#header-outer #top nav > ul > li {
+  margin-left: 22px !important;
+  margin-right: 22px !important;
+}
+
+/* Hover & active states use terracotta */
+#header-outer #top nav > ul > li > a:hover,
+#header-outer #top nav > ul > li.current-menu-item > a {
+  color: var(--ten-terracotta) !important;
+}
+
+/* When nav is over hero (transparent header) */
+#header-outer.transparent #top nav > ul > li > a {
+  color: var(--ten-ivory) !important;
+}
+
+#header-outer.transparent #top nav > ul > li > a:hover {
+  color: var(--ten-gold) !important;
+}
+
+/* Mobile menu / off-canvas — bigger, serif, italic */
+#slide-out-widget-area .off-canvas-menu-container li a {
+  font-family: var(--ten-serif) !important;
+  font-weight: 300 !important;
+  font-size: var(--fs-mobile-nav) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: italic !important;
+}
+
+/* ─── Heading Typography Override (forces our serif) ─────────── */
+h1, h2, h3,
+.vc_custom_heading h1,
+.vc_custom_heading h2,
+.vc_custom_heading h3 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 300 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.005em !important;
+  color: var(--ten-charcoal);
+  text-transform: none !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* FONT SIZE */
+h1 { font-size: var(--fs-h1) !important; }
+h2 { font-size: var(--fs-h2) !important; line-height: 1.12 !important; }
+h3 { font-size: var(--fs-h3) !important; line-height: 1.2 !important; }
+
+/* İTALIC */
+.ten-italic,
+h2.ten-italic,
+h3.ten-italic {
+  font-style: italic !important;
+  font-weight: 300 !important;
+}
+
+/* BODY */
+p,
+.vc_column_text p {
+  font-family: var(--ten-sans);
+  font-weight: 300;
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--ten-charcoal);
+  opacity: 0.85;
+}
+
+/* ─── Section Labels (small uppercase, Scorpios-weight) ──────── */
+.ten-label {
+  display: inline-block;
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ten-terracotta);
+  margin-bottom: 1.5rem;
+}
+.ten-label--ivory { color: var(--ten-ivory); opacity: 0.7; }
+.ten-label--gold { color: var(--ten-gold); opacity: 0.9; }
+
+/* ─── Link Arrow CTA ────────────────────────────────────────── */
+.ten-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ten-terracotta);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  transition: border-color 0.4s ease, gap 0.4s ease;
+}
+.ten-link-arrow::after {
+  content: "→";
+  font-size: 1.1em;
+  transition: transform 0.4s ease;
+}
+.ten-link-arrow:hover {
+  border-bottom-color: var(--ten-terracotta);
+  gap: 1em;
+  color: var(--ten-terracotta);
+}
+.ten-link-arrow:hover::after { transform: translateX(4px); }
+
+/* ─── Hairline Rule ─────────────────────────────────────────── */
+.ten-rule {
+  display: block;
+  width: 80px;
+  height: 1px;
+  background: var(--ten-terracotta);
+  border: 0;
+  margin: 3.5rem auto 0;
+}
+
+/* ─── Hero Section ──────────────────────────────────────────── */
+.ten-hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) clamp(4rem, 10vh, 7rem);
+}
+.ten-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(29,29,33,0.45) 0%, rgba(29,29,33,0.12) 35%, rgba(29,29,33,0.25) 60%, rgba(29,29,33,0.7) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.ten-hero > * { position: relative; z-index: 2; }
+.ten-hero__content { max-width: 720px; color: var(--ten-ivory); }
+.ten-hero__content .ten-label { color: var(--ten-ivory); opacity: 0.75; }
+.ten-hero__content h1 {
+  color: var(--ten-ivory) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  margin-bottom: 1.5rem;
+}
+.ten-hero__content h1 em {
+  font-style: italic;
+  font-weight: 400;
+}
+.ten-hero__content p {
+  font-size: var(--fs-body-lg);
+  font-weight: 300;
+  max-width: 520px;
+  opacity: 0.9;
+  line-height: 1.5;
+  color: var(--ten-ivory);
+}
+
+/* ─── Intro / Centered Text Section ─────────────────────────── */
+.ten-intro {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  padding: clamp(5rem, 12vw, 10rem) clamp(1.5rem, 4vw, 4rem);
+}
+.ten-intro h2 {
+  font-style: italic;
+  margin-bottom: 2.5rem;
+}
+.ten-intro p { margin-bottom: 1.25em; }
+.ten-intro p:last-child { margin-bottom: 0; }
+
+/* ─── Experience Panel (alternating image/text rows) ────────── */
+.ten-panel {
+  padding: clamp(3rem, 6vw, 5rem) 0 !important;
+  border-top: 1px solid rgba(29, 29, 33, 0.08);
+}
+.ten-panel:first-of-type { border-top: 0; }
+
+.ten-panel .wpb_single_image,
+.ten-panel .ten-panel__img-wrap {
+  margin-bottom: 0;
+}
+
+.ten-panel__img {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--ten-sea);
+  display: block;
+}
+.ten-panel__img--bottom { background-position: center bottom; }
+
+.ten-panel__text {
+  max-width: 500px;
+  padding: 0 clamp(0rem, 3vw, 2rem);
+  align-self: center;
+}
+.ten-panel__number {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ten-terracotta);
+}
+.ten-panel__title {
+  margin-bottom: 1.75rem;
+  font-style: italic;
+  font-weight: 300;
+}
+.ten-panel__body {
+  font-size: var(--fs-body) !important;
+  line-height: 1.7 !important;
+  color: var(--ten-charcoal);
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+/* ─── Philosophy (dark) ─────────────────────────────────────── */
+.ten-dark {
+  background: var(--ten-charcoal) !important;
+  color: var(--ten-ivory) !important;
+}
+.ten-dark h2,
+.ten-dark h3,
+.ten-dark p,
+.ten-dark .vc_column_text p {
+  color: var(--ten-ivory) !important;
+}
+.ten-dark p { opacity: 0.82; }
+.ten-dark .ten-label { color: var(--ten-gold); opacity: 0.9; }
+
+.ten-philosophy__img {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-color: #2a2a2e;
+}
+.ten-philosophy__quote {
+  font-style: italic;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.ten-philosophy__sig {
+  font-family: var(--ten-serif);
+  font-style: italic;
+  font-size: var(--fs-lede);
+  color: var(--ten-gold) !important;
+  opacity: 0.9;
+  margin-top: 2.5rem !important;
+}
+
+/* ─── Visit / Routes List ───────────────────────────────────── */
+.ten-routes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ten-routes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(29, 29, 33, 0.12);
+}
+.ten-routes li:last-child { border-bottom: 1px solid rgba(29, 29, 33, 0.12); }
+.ten-routes__from {
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ten-charcoal);
+}
+.ten-routes__time {
+  font-family: var(--ten-serif);
+  font-style: italic;
+  font-size: var(--fs-body-lg);
+  color: var(--ten-terracotta);
+}
+.ten-visit__note {
+  margin-top: 2rem !important;
+  font-size: var(--fs-body) !important;
+  font-style: italic;
+  color: var(--ten-charcoal);
+  opacity: 0.65;
+}
+
+/* ─── Closer (poetic line) ──────────────────────────────────── */
+.ten-closer {
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 4rem);
+  text-align: center;
+  border-top: 1px solid rgba(29, 29, 33, 0.08);
+}
+.ten-closer__text {
+  max-width: 780px;
+  margin: 0 auto;
+  font-family: var(--ten-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--fs-display) !important;
+  line-height: 1.3;
+  color: var(--ten-charcoal);
+  opacity: 0.9;
+}
+
+/* ─── Reservation Button ────────────────────────────────────── */
+.ten-reserve-btn,
+.ten-reserve-btn .vc_btn3 {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 1em;
+  padding: 1.25rem 2.5rem !important;
+  background: var(--ten-charcoal) !important;
+  color: var(--ten-ivory) !important;
+  font-family: var(--ten-sans) !important;
+  font-weight: 500 !important;
+  font-size: var(--fs-ui) !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transition: background 0.4s ease, gap 0.4s ease !important;
+  text-decoration: none !important;
+}
+.ten-reserve-btn:hover,
+.ten-reserve-btn .vc_btn3:hover {
+  background: var(--ten-terracotta) !important;
+  gap: 1.3em;
+}
+
+/* ─── Reveal on Scroll ──────────────────────────────────────── */
+.ten-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ten-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   FORCE EVERYTHING VISIBLE — site-wide
+   ═══════════════════════════════════════════ */
+.ten-reveal,
+.ten-reveal.is-visible,
+body .ten-reveal,
+html body .ten-reveal,
+.vc_row .ten-reveal,
+.vc_column_container .ten-reveal,
+.wpb_text_column .ten-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* ─── Sections need vertical padding rhythm ─────────────────── */
+.ten-section-pad {
+  padding-top: clamp(5rem, 12vw, 10rem) !important;
+  padding-bottom: clamp(5rem, 12vw, 10rem) !important;
+}
+
+/* ─── Two-column with vertical centering ────────────────────── */
+.ten-row-center > .vc_column-inner,
+.ten-row-center .wpb_wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ─── Salient overrides we need ─────────────────────────────── */
+.vc_row[data-vc-stretch-content="true"] > .vc_column_container {
+  padding: 0 !important;
+}
+
+.vc_custom_heading::after { display: none !important; }
+
+/* ─── Mobile responsive ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ten-panel__img,
+  .ten-philosophy__img {
+    aspect-ratio: 4 / 3;
+  }
+  .ten-panel__text { max-width: 100%; padding: 2rem 0 0; }
+  .ten-routes li { grid-template-columns: 1fr; gap: 0.4rem; }
+
+  /* Tighter nav spacing on mobile if hamburger doesn't kick in */
+  #header-outer #top nav > ul > li {
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+  }
+}
+
+/* ─── Routes Advanced (Visit page detail) ───────────────────── */
+.ten-routes-advanced {
+  width: 100% !important;
+  border-top: 1px solid rgba(29,29,33,0.13) !important;
+}
+
+.ten-route-item {
+  display: grid !important;
+  grid-template-columns: 42px 1fr auto !important;
+  gap: 28px !important;
+  align-items: start !important;
+  padding: 34px 0 !important;
+  border-bottom: 1px solid rgba(29,29,33,0.13) !important;
+}
+
+.ten-route-num {
+  font-family: var(--ten-sans) !important;
+  font-weight: 500 !important;
+  font-size: var(--fs-ui) !important;
+  letter-spacing: 0.18em !important;
+  color: var(--ten-terracotta) !important;
+  padding-top: 5px !important;
+}
+
+.ten-route-title {
+  font-family: var(--ten-serif) !important;
+  font-size: var(--fs-h4) !important;
+  line-height: 1.25 !important;
+  color: var(--ten-charcoal) !important;
+}
+
+.ten-route-desc {
+  font-family: var(--ten-sans) !important;
+  font-size: var(--fs-body) !important;
+  line-height: 1.55 !important;
+  color: var(--ten-charcoal) !important;
+  opacity: 0.6 !important;
+  margin-top: 8px !important;
+}
+
+.ten-route-time {
+  font-family: var(--ten-serif) !important;
+  font-size: var(--fs-lede) !important;
+  font-style: italic !important;
+  color: var(--ten-terracotta) !important;
+  white-space: nowrap !important;
+  padding-top: 4px !important;
+}
+
+@media (max-width: 768px) {
+  .ten-route-item {
+    grid-template-columns: 34px 1fr !important;
+  }
+
+  .ten-route-time {
+    grid-column: 2 !important;
+  }
+}
+
+/* ─── Contact Grid (dark section, Visit page) ───────────────── */
+.ten-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px 80px;
+}
+
+.ten-contact-item {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 20px;
+}
+
+.ten-contact-label {
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ten-gold);
+  margin-bottom: 10px;
+}
+
+.ten-contact-value {
+  font-family: var(--ten-sans);
+  font-weight: 400;
+  font-size: var(--fs-lede);
+  letter-spacing: 0.01em;
+  color: #fff;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ten-contact-sub {
+  font-size: var(--fs-body-sm);
+  opacity: 0.6;
+  margin-top: 5px;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .ten-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── CTA / Closing block ───────────────────────────────────── */
+.ten-cta-title {
+  font-family: var(--ten-serif);
+  font-size: var(--fs-display);
+  font-style: italic;
+  margin: 20px 0;
+}
+
+.ten-cta-desc {
+  max-width: 620px;
+  margin: 0 auto 40px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.ten-cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.ten-btn {
+  padding: 18px 36px;
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* DARK BUTTON */
+.ten-btn-dark {
+  background: #1d1d21;
+  color: #fff;
+}
+
+.ten-btn-dark:hover {
+  opacity: 0.85;
+}
+
+/* OUTLINE BUTTON */
+.ten-btn-outline {
+  border: 1px solid #1d1d21;
+  color: #1d1d21;
+}
+
+.ten-btn-outline:hover {
+  background: #1d1d21;
+  color: #fff;
+}
+
+/* FORCE SERIF HEADINGS THIN — note: h1 (hero titles) intentionally excluded
+   so heroes render upright at weight 400 for legibility over photography */
+body h2,
+body h3,
+body .ten-cta-title,
+body .ten-route-title,
+body .ten-panel__title,
+body .ten-intro h2 {
+  font-family: "Cormorant Garamond", serif !important;
+  font-weight: 300 !important;
+  font-style: italic !important;
+}
+
+/* HERO HARİÇ */
+body .ten-hero__content h1 {
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+body .ten-hero__content h1 em {
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+.ten-intro h2,
+.ten-closer__text,
+.ten-cta-title {
+  color: #1d1d21 !important;
+  opacity: 1 !important;
+}
+
+/* BUTTON FIX – mevcut class override */
+.ten-btn.ten-btn-dark {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  background: #0b0d12 !important;
+  color: #fff !important;
+
+  padding: 22px 64px !important;
+  min-width: 340px !important;
+
+  font-family: 'Inter', sans-serif !important;
+  font-size: var(--fs-ui) !important;
+  letter-spacing: 0.2em !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  text-decoration: none !important;
+  position: relative;
+}
+
+.ten-btn.ten-btn-dark:hover {
+  background: #000 !important;
+}
+
+.ten-btn.ten-btn-dark::after {
+  content: "→";
+  margin-left: 14px;
+  font-size: var(--fs-body-sm);
+}
+
+/* ─── Info Block (Practical info, opening hours etc.) ───────── */
+.ten-info-block {
+  max-width: 900px;
+  margin: 80px auto;
+}
+
+.ten-info-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 40px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.ten-info-row:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.ten-info-label {
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+}
+
+.ten-info-title {
+  font-family: var(--ten-serif);
+  font-size: var(--fs-body-lg);
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+
+.ten-info-sub {
+  font-size: var(--fs-body-sm);
+  opacity: 0.7;
+}
+
+/* Info footer */
+.ten-info-footer {
+  max-width: 900px;
+  margin: 60px auto 0;
+  font-size: var(--fs-body);
+}
+
+.ten-info-footer a {
+  color: #1D1D21 !important;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .ten-info-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ─── Footer ────────────────────────────────────────────────── */
+.ten-footer {
+  background: #1d1d21;
+  color: #d1d1d1;
+  padding: 100px 60px 40px;
+  font-family: var(--ten-sans);
+}
+
+.ten-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.ten-footer-col {
+  flex: 1;
+}
+
+.ten-footer-logo {
+  font-family: var(--ten-serif);
+  font-size: var(--fs-logo);
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.ten-footer-tag {
+  font-style: italic;
+  color: #c9a27a;
+  margin-bottom: 20px;
+}
+
+.ten-footer-title {
+  font-family: var(--ten-sans);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.ten-footer-text {
+  line-height: 1.8;
+  font-size: var(--fs-body);
+}
+
+.ten-footer a {
+  color: #d1d1d1;
+  text-decoration: none;
+}
+
+.ten-footer a:hover {
+  color: #fff;
+}
+
+.ten-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 80px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-ui);
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .ten-footer-inner {
+    flex-direction: column;
+  }
+}
+
+/* Footer alignment reset */
+.ten-footer,
+.ten-footer * {
+  text-align: left !important;
+}
+
+#footer-outer .row {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ROOM PAGES — ph-*, s-*, spec-list, btn-*, two-col
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Page Hero Row ─────────────────────────────────────────── */
+.pur-phd-row { min-height: 60vh; display: flex; align-items: flex-end; }
+
+/* ─── Breadcrumb ────────────────────────────────────────────── */
+.breadcrumb {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 227, 0.6);
+  margin-bottom: 20px;
+}
+.breadcrumb a { color: rgba(245, 239, 227, 0.6); text-decoration: none; }
+.breadcrumb a:hover { color: var(--ten-ivory); }
+.breadcrumb .sep { margin: 0 8px; opacity: 0.4; }
+.breadcrumb .current { color: var(--ten-ivory); opacity: 0.85; }
+
+/* ─── Page Hero Labels & Title ──────────────────────────────── */
+.ph-label {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 227, 0.65);
+  margin-bottom: 18px;
+}
+
+.ph-title {
+  font-family: var(--ten-serif) !important;
+  font-size: var(--fs-hero) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.05 !important;
+  color: var(--ten-ivory) !important;
+  margin-bottom: 24px;
+  text-transform: none !important;
+}
+.ph-title em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.ph-intro {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(245, 239, 227, 0.85);
+  max-width: 560px;
+}
+
+/* ─── Section Inner ─────────────────────────────────────────── */
+.section-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* ─── Two Column Layout ─────────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+/* ─── Section Label ─────────────────────────────────────────── */
+.s-label {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ten-terracotta);
+  margin-bottom: 18px;
+  display: block;
+}
+
+/* ─── Section Title ─────────────────────────────────────────── */
+.s-title {
+  font-family: var(--ten-serif) !important;
+  font-size: var(--fs-h2) !important;
+  font-weight: 300 !important;
+  line-height: 1.1 !important;
+  color: var(--ten-charcoal) !important;
+  text-transform: none !important;
+  margin-bottom: 0;
+}
+.s-title em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ─── Section Body ──────────────────────────────────────────── */
+.s-body p {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--ten-charcoal);
+  opacity: 0.8;
+  margin-bottom: 1em;
+}
+
+/* ─── Spec List ─────────────────────────────────────────────── */
+.spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid rgba(29, 29, 33, 0.1);
+}
+.spec-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(29, 29, 33, 0.08);
+}
+.spec-key {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(29, 29, 33, 0.5);
+  white-space: nowrap;
+  min-width: 80px;
+}
+.spec-val {
+  font-family: var(--ten-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: 300;
+  color: var(--ten-charcoal);
+  text-align: right;
+}
+
+/* ─── Buttons — room-page primary / secondary pair ─────────────
+   Primary: terracotta fill, ivory text, arrow. Hover -> charcoal fill.
+   Ghost:   charcoal outline + text, arrow. Hover -> charcoal fill, ivory text.
+   Inner spans force color too, since Salient wraps button labels.
+   ──────────────────────────────────────────────────────────── */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--ten-sans);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 16px 36px;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, gap 0.35s ease;
+  cursor: pointer;
+}
+.btn-primary::after,
+.btn-ghost::after {
+  content: "→";
+  font-size: var(--fs-body-sm);
+  line-height: 1;
+  transition: transform 0.35s ease;
+}
+.btn-primary:hover::after,
+.btn-ghost:hover::after {
+  transform: translateX(4px);
+}
+
+/* PRIMARY — terracotta fill, ivory label */
+.btn-primary,
+.btn-primary span,
+.btn-primary * {
+  color: var(--ten-ivory) !important;
+}
+.btn-primary {
+  background: var(--ten-terracotta) !important;
+  border: 1px solid var(--ten-terracotta) !important;
+}
+.btn-primary:hover {
+  background: var(--ten-charcoal) !important;
+  border-color: var(--ten-charcoal) !important;
+  gap: 1em;
+}
+.btn-primary:hover,
+.btn-primary:hover span,
+.btn-primary:hover * {
+  color: var(--ten-ivory) !important;
+}
+
+/* GHOST — charcoal outline + label */
+.btn-ghost,
+.btn-ghost span,
+.btn-ghost * {
+  color: var(--ten-charcoal) !important;
+}
+.btn-ghost {
+  background: transparent !important;
+  border: 1px solid rgba(29, 29, 33, 0.25) !important;
+}
+.btn-ghost:hover {
+  background: var(--ten-charcoal) !important;
+  border-color: var(--ten-charcoal) !important;
+  gap: 1em;
+}
+.btn-ghost:hover,
+.btn-ghost:hover span,
+.btn-ghost:hover * {
+  color: var(--ten-ivory) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VISIT PAGE — Routes list (terracotta hairline variant)
+   ═══════════════════════════════════════════════════════════════ */
+.ten-routes-visit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(151, 84, 71, 0.18);
+}
+.ten-routes-visit li {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  margin: 0;
+  border-bottom: 1px solid rgba(151, 84, 71, 0.18);
+}
+.ten-routes-visit .ten-routes__from {
+  display: inline;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: var(--fs-body);
+}
+.ten-routes-visit .ten-routes__code {
+  opacity: 0.45;
+}
+.ten-routes-visit .ten-routes__time {
+  display: inline;
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+  color: #975447;
+  font-style: italic;
+}
+.ten-routes-visit .ten-routes__primary .ten-routes__from {
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INLINE CONTENT LINKS — no underline, faint hairline, terracotta hover
+   (applies to body text links only; nav/buttons keep their own styling)
+   ═══════════════════════════════════════════════════════════════ */
+.wpb_text_column a,
+.vc_column_text a {
+  text-decoration: none !important;
+  color: inherit !important;
+  border-bottom: 1px solid rgba(164, 95, 74, 0.35);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.wpb_text_column a:hover,
+.vc_column_text a:hover {
+  color: var(--ten-terracotta) !important;
+  border-bottom-color: var(--ten-terracotta);
+}
+
